@@ -1,0 +1,20 @@
+{
+  "name": "clojurescript-websocket-course",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter project for the ClojureScript + UIx + Tailwind + Slipway/Jetty WebSocket course",
+  "comment": "shadow-cljs is launched via the Clojure CLI (see deps.edn :cljs alias), so it is NOT an npm dependency here. npm only provides React and the Tailwind CLI.",
+  "scripts": {
+    "dev:css": "tailwindcss -i resources/public/css/input.css -o resources/public/css/app.css --watch",
+    "release:css": "tailwindcss -i resources/public/css/input.css -o resources/public/css/app.css --minify"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "react-refresh": "^0.14.2",
+    "process": "^0.11.10",
+    "tailwindcss": "^3.4.17"
+  }
+}

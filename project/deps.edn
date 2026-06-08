@@ -1,0 +1,39 @@
+{:paths   ["src" "resources"]
+
+ :deps    {org.clojure/clojure        {:mvn/version "1.12.5"}
+
+           ;; --- Server: Slipway is a thin Clojure companion to embedded Jetty 12.1.
+           ;; It brings jetty-server, jetty-session, jetty-security, the gzip
+           ;; compression handler AND the native Jetty WebSocket modules
+           ;; (jetty-websocket-jetty-api / jetty-websocket-jetty-server) transitively.
+           ;; We use Jetty's *native* WebSocket API directly - no Sente, no other
+           ;; WebSocket library. (Sente rides along as a transitive dep of Slipway,
+           ;; but we never call it - see course/05 and course/06.)
+           io.factorhouse/slipway-jetty12 {:mvn/version "2.0.6"}
+
+           ;; Ring helpers for building request/response maps in our handler.
+            ;; (Slipway only depends on ring-core-protocols; we want the full thing.)
+           ring/ring-core            {:mvn/version "1.15.4"}
+           metosin/reitit-ring       {:mvn/version "0.10.1"}
+
+           ;; --- Wire format for CLJ <-> CLJS data transfer.
+           com.cognitect/transit-clj {:mvn/version "1.0.333"}
+
+           ;; --- Data modelling / validation of messages (works in .cljc).
+           metosin/malli             {:mvn/version "0.20.0"}
+
+           ;; Logging
+           org.clojure/tools.logging {:mvn/version "1.3.1"}
+           ch.qos.logback/logback-classic {:mvn/version "1.5.34"}}
+
+ :aliases {;; REPL-driven dev: `clj -M:dev` then (require 'user) (user/go)
+           :dev  {:extra-paths ["dev"]
+                  :extra-deps  {nrepl/nrepl       {:mvn/version "1.3.1"}
+                                cider/cider-nrepl {:mvn/version "0.55.7"}}}
+
+           ;; ClojureScript build is driven by shadow-cljs (see shadow-cljs.edn +
+           ;; package.json). shadow reads :cljs-deps below for JVM-side cljs libs.
+           :cljs {:extra-deps {thheller/shadow-cljs        {:mvn/version "3.2.1"}
+                               com.pitch/uix.core          {:mvn/version "1.4.9"}
+                               com.pitch/uix.dom           {:mvn/version "1.4.9"}
+                               com.cognitect/transit-cljs  {:mvn/version "0.8.280"}}}}}

@@ -1,0 +1,20 @@
+;; shadow-cljs compiles the ClojureScript frontend and pulls React in from npm.
+;; We delegate dependency resolution to deps.edn (the :cljs alias) so library
+;; versions live in exactly one place.
+;;
+;; Dev model (kept deliberately simple - ONE origin, no CORS):
+;;   * `npx shadow-cljs watch app`  compiles cljs -> resources/public/js/main.js
+;;   * the Slipway server (port 3000) serves resources/public, so index.html,
+;;     the compiled JS, the Tailwind CSS, and the /chsk WebSocket are ALL on
+;;     http://localhost:3000 - same origin, so the browser WebSocket just works.
+{:deps   {:aliases [:cljs]}
+
+ :nrepl  {:port 8777}
+
+ :builds {:app {:target     :browser
+                :output-dir "resources/public/js"
+                :asset-path "/js"
+                :modules    {:main {:init-fn app.client/init}}
+                ;; uix.preload wires up React Fast Refresh for UIx components.
+                :devtools   {:preloads   [uix.preload]
+                             :after-load app.client/refresh}}}}
